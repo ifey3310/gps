@@ -46,35 +46,43 @@
         .gps-scroll::-webkit-scrollbar-track{background:transparent}
         .gps-scroll::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:3px}
 
-        /* Search dengan tombol Cari */
-        .search-wrap{position:relative;margin-bottom:16px}
-        .search-row{display:flex;gap:8px}
+        /* Search — z-index tinggi agar di atas peta */
+        .search-wrap{position:relative;margin-bottom:16px;z-index:1000}
+        .search-row{display:flex;gap:0}
         .search-box{flex:1;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:12px 0 0 12px;background:var(--bg2);border:1.5px solid var(--bdr);border-right:none;transition:all .2s}
         .search-box:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px var(--acd)}
         .search-box input{flex:1;background:transparent;border:none;outline:none;color:var(--t1);font-family:inherit;font-size:14px;min-width:0}
         .search-box input::placeholder{color:var(--t3)}
         .search-box .search-icon{color:var(--t3);font-size:14px;flex-shrink:0}
-        .search-btn{height:44px;padding:0 18px;border-radius:0 12px 12px 0;border:1.5px solid var(--bdr);border-left:none;background:var(--ac);color:var(--bg);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap}
-        .search-btn:hover{opacity:.9;box-shadow:0 2px 12px var(--acg)}
+        .search-btn{height:44px;padding:0 20px;border-radius:0 12px 12px 0;border:1.5px solid var(--bdr);border-left:none;background:var(--ac);color:var(--bg);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:7px;flex-shrink:0;white-space:nowrap}
+        .search-btn:hover{filter:brightness(1.1);box-shadow:0 2px 12px var(--acg)}
         .search-btn:active{transform:scale(.97)}
         .search-btn:disabled{opacity:.5;pointer-events:none}
         .search-btn .btn-spinner{display:none;animation:spin .8s linear infinite}
         .search-btn.loading .btn-text{display:none}
         .search-btn.loading .btn-spinner{display:inline}
         @keyframes spin{to{transform:rotate(360deg)}}
-        .suggestions{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--bg4);border:1px solid var(--bdr);border-radius:12px;max-height:240px;overflow-y:auto;z-index:30;display:none;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+
+        /* Dropdown — z-index lebih tinggi dari search-wrap */
+        .suggestions{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--bg4);border:1px solid var(--bdr);border-radius:12px;max-height:260px;overflow-y:auto;z-index:1001;display:none;box-shadow:0 16px 48px rgba(0,0,0,.6)}
         .suggestions.show{display:block}
         .suggestions::-webkit-scrollbar{width:4px}
         .suggestions::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:2px}
-        .sug-item{padding:12px 14px;cursor:pointer;transition:background .1s;border-bottom:1px solid rgba(255,255,255,.04)}
+        .sug-item{padding:12px 14px;cursor:pointer;transition:background .1s;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:flex-start;gap:10px}
         .sug-item:last-child{border-bottom:none}
         .sug-item:hover{background:var(--bg3)}
         .sug-item:active{background:var(--bdr)}
-        .sug-name{font-size:13px;font-weight:500;color:var(--t1)}
-        .sug-addr{font-size:11.5px;color:var(--t3);margin-top:2px}
-        .sug-empty{padding:14px;font-size:12.5px;color:var(--t3);text-align:center}
+        .sug-pin{width:28px;height:28px;border-radius:8px;background:var(--acd);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+        .sug-pin i{color:var(--ac);font-size:11px}
+        .sug-text{flex:1;min-width:0}
+        .sug-name{font-size:13px;font-weight:500;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .sug-addr{font-size:11.5px;color:var(--t3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .sug-empty{padding:16px;font-size:12.5px;color:var(--t3);text-align:center}
 
-        .map-container{height:220px;border-radius:14px;overflow:hidden;border:1px solid var(--bdr);margin-bottom:16px;position:relative}
+        /* Peta — z-index rendah agar di bawah dropdown */
+        .map-box{margin-bottom:16px;position:relative;z-index:1}
+        .map-label{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+        .map-container{height:240px;border-radius:14px;overflow:hidden;border:1px solid var(--bdr)}
         .map-container .leaflet-container{background:var(--bg)!important}
 
         .loc-display{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
@@ -82,6 +90,7 @@
         .loc-info{flex:1;min-width:0}
         .loc-label{font-size:11px;color:var(--t3);margin-bottom:2px}
         .loc-name{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .loc-coords{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);margin-top:2px}
 
         .coord-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
         .coord-group label{display:block;font-size:11px;font-weight:600;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
@@ -96,24 +105,12 @@
         .btn-secondary:hover{border-color:var(--ac);color:var(--ac);background:var(--acd)}
         .btn-secondary.warn:hover{border-color:var(--warn);color:var(--warn);background:rgba(255,140,66,.08)}
 
-        .presets-title{font-size:10.5px;font-weight:700;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
-        .preset-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:all .15s;border:1px solid transparent;margin-bottom:2px}
-        .preset-item:hover{background:var(--bg3);border-color:var(--bdr)}
-        .preset-item:active{transform:scale(.99)}
-        .preset-item.active{background:var(--acd);border-color:rgba(0,229,160,.2)}
-        .preset-dot{width:7px;height:7px;border-radius:50%;background:var(--ac);flex-shrink:0;opacity:0;transition:opacity .2s}
-        .preset-item.active .preset-dot{opacity:1}
-        .preset-info{flex:1;min-width:0}
-        .preset-name{font-size:13px;font-weight:500}
-        .preset-country{font-size:11px;color:var(--t3)}
-        .preset-coord{font-size:10.5px;color:var(--t3);font-family:'JetBrains Mono',monospace;flex-shrink:0}
-
         .clara-iframe{width:100%;height:100%;border:none;background:white}
-        .clara-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);z-index:4}
-        .clara-loading.hidden{display:none}
+        .clara-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);z-index:4;transition:opacity .3s}
+        .clara-loading.hidden{opacity:0;pointer-events:none}
         .clara-loading-bar{width:200px;height:3px;border-radius:2px;background:var(--bg4);overflow:hidden}
-        .clara-loading-bar-inner{height:100%;width:30%;border-radius:2px;background:linear-gradient(90deg,var(--cl),var(--cl2));animation:loading-slide 1.2s ease-in-out infinite}
-        @keyframes loading-slide{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}
+        .clara-loading-bar-inner{height:100%;width:30%;border-radius:2px;background:linear-gradient(90deg,var(--cl),var(--cl2));animation:ls 1.2s ease-in-out infinite}
+        @keyframes ls{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}
 
         .float-open{position:absolute;bottom:20px;right:20px;z-index:10;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--bdr);background:rgba(14,16,24,.92);backdrop-filter:blur(12px);color:var(--t2);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(0,0,0,.3)}
         .float-open:hover{border-color:var(--cl);color:var(--cl2);background:rgba(108,92,231,.12)}
@@ -144,15 +141,20 @@
         .toast-out{animation:tout .25s ease forwards}
         @keyframes tout{to{opacity:0;transform:translateX(30px)}}
 
-        .leaflet-control-attribution{font-size:7px!important;background:rgba(0,0,0,.5)!important;color:var(--t3)!important}
+        .leaflet-control-attribution{font-size:7px!important;background:rgba(0,0,0,.5)!important;color:var(--t3)!important;z-index:0!important}
         .leaflet-control-attribution a{color:var(--t3)!important}
+        .leaflet-top,.leaflet-bottom{z-index:1!important}
+        .leaflet-pane{z-index:1!important}
+        .leaflet-tile-pane{z-index:1!important}
+        .leaflet-overlay-pane{z-index:2!important}
+        .leaflet-marker-pane{z-index:3!important}
 
         @media(max-width:640px){
             .app-bar{padding:0 10px;gap:6px}
             .seg-tab{padding:7px 14px;font-size:11.5px}
             .gps-pill span:last-child{display:none}
             .gps-scroll{padding:16px}
-            .map-container{height:180px}
+            .map-container{height:200px}
             .search-btn{padding:0 14px;font-size:12px}
         }
     </style>
@@ -177,10 +179,8 @@
         </div>
 
         <div class="flex-1 relative overflow-hidden">
-            <!-- Tab GPS -->
             <div class="tab-content" id="tabGps">
                 <div class="gps-scroll">
-                    <!-- Toggle -->
                     <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:12px 16px;margin-bottom:16px">
                         <div style="display:flex;align-items:center;gap:10px">
                             <i class="fa-solid fa-location-crosshairs" style="color:var(--ac);font-size:14px"></i>
@@ -191,7 +191,6 @@
                         </div>
                     </div>
 
-                    <!-- Search + Tombol Cari -->
                     <div class="search-wrap" id="searchWrap">
                         <div class="search-row">
                             <div class="search-box">
@@ -206,21 +205,22 @@
                         <div class="suggestions" id="suggestions"></div>
                     </div>
 
-                    <!-- Map -->
-                    <div class="map-container" id="mapContainer">
-                        <div id="gpsMap" style="height:100%;width:100%"></div>
+                    <div class="map-box">
+                        <div class="map-label">Peta Lokasi</div>
+                        <div class="map-container" id="mapContainer">
+                            <div id="gpsMap" style="height:100%;width:100%"></div>
+                        </div>
                     </div>
 
-                    <!-- Location -->
                     <div class="loc-display">
                         <div class="loc-icon" style="background:var(--acd)"><i class="fa-solid fa-map-pin" style="color:var(--ac)"></i></div>
                         <div class="loc-info">
                             <div class="loc-label">Lokasi Terpilih</div>
                             <div class="loc-name" id="locName">Jakarta, Indonesia</div>
+                            <div class="loc-coords" id="locCoords">-6.2088, 106.8456</div>
                         </div>
                     </div>
 
-                    <!-- Coords -->
                     <div class="coord-row">
                         <div class="coord-group">
                             <label>Latitude</label>
@@ -237,11 +237,6 @@
                         <button class="btn-secondary warn" id="btnReal"><i class="fa-solid fa-crosshairs"></i> Lokasi Asli</button>
                     </div>
 
-                    <!-- Presets -->
-                    <div class="presets-title">Lokasi Populer</div>
-                    <div id="presetList"></div>
-
-                    <!-- GPS Test -->
                     <div class="test-section">
                         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
                             <div style="display:flex;align-items:center;gap:8px">
@@ -265,7 +260,6 @@
                 </div>
             </div>
 
-            <!-- Tab Clara -->
             <div class="tab-content hidden" id="tabClara">
                 <div class="clara-loading" id="claraLoading">
                     <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--cl),var(--cl2));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:white;box-shadow:0 8px 32px rgba(108,92,231,.3)">C</div>
@@ -280,228 +274,201 @@
     <div id="toastBox" class="fixed bottom-4 right-4 flex flex-col gap-2" style="z-index:9999;pointer-events:none"></div>
 
 <script>
-const CLARA='https://clara.revas.co.id';
-const S={gps:{on:false,lat:-6.2088,lng:106.8456},activeTab:'gps',locName:'Jakarta, Indonesia'};
-let pMap=null,pMk=null;
+var CLARA='https://clara.revas.co.id';
+var S={gps:{on:false,lat:-6.2088,lng:106.8456},activeTab:'gps',locName:'Jakarta, Indonesia'};
+var pMap=null,pMk=null;
 
-const presets=[
-    {n:'Jakarta',c:'Indonesia',la:-6.2088,lo:106.8456},
-    {n:'Bali',c:'Indonesia',la:-8.3405,lo:115.092},
-    {n:'Surabaya',c:'Indonesia',la:-7.2575,lo:112.7521},
-    {n:'Bandung',c:'Indonesia',la:-6.9175,lo:107.6191},
-    {n:'Yogyakarta',c:'Indonesia',la:-7.7956,lo:110.3695},
-    {n:'Makassar',c:'Indonesia',la:-5.1477,lo:119.4327},
-    {n:'Medan',c:'Indonesia',la:3.5952,lo:98.6722},
-    {n:'Semarang',c:'Indonesia',la:-6.9666,lo:110.4196},
-    {n:'Singapura',c:'Singapura',la:1.3521,lo:103.8198},
-    {n:'Kuala Lumpur',c:'Malaysia',la:3.139,lo:101.6869},
-    {n:'Tokyo',c:'Jepang',la:35.6762,lo:139.6503},
-    {n:'Seoul',c:'Korea Selatan',la:37.5665,lo:126.978},
-    {n:'Bangkok',c:'Thailand',la:13.7563,lo:100.5018},
-    {n:'New York',c:'Amerika Serikat',la:40.7128,lo:-74.006},
-    {n:'London',c:'Inggris',la:51.5074,lo:-0.1278},
-];
-
-// ===== FAKE GPS — presisi disabled =====
-const OG=navigator.geolocation;
-function fg(){return{
-    getCurrentPosition(ok){
+var OG=navigator.geolocation;
+function makeFakeGeo(){return{
+    getCurrentPosition:function(ok){
         if(!S.gps.on)return OG.getCurrentPosition(ok);
         ok({coords:{latitude:S.gps.lat,longitude:S.gps.lng,accuracy:50+Math.random()*450,altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:Date.now()});
     },
-    watchPosition(ok){
+    watchPosition:function(ok){
         if(!S.gps.on)return OG.watchPosition(ok);
-        return setInterval(()=>ok({coords:{latitude:S.gps.lat+(Math.random()-.5)*.0001,longitude:S.gps.lng+(Math.random()-.5)*.0001,accuracy:50+Math.random()*450,altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:Date.now()}),1000);
+        var id=setInterval(function(){ok({coords:{latitude:S.gps.lat+(Math.random()-.5)*.0001,longitude:S.gps.lng+(Math.random()-.5)*.0001,accuracy:50+Math.random()*450,altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:Date.now()})},1000);
+        return id;
     },
-    clearWatch(i){clearInterval(i)}
+    clearWatch:function(id){clearInterval(id)}
 }}
-Object.defineProperty(navigator,'geolocation',{get:fg,configurable:true});
+Object.defineProperty(navigator,'geolocation',{get:makeFakeGeo,configurable:true});
 
-// ===== TAB SWITCHING =====
 function switchTab(tab){
     S.activeTab=tab;
-    const gps=document.getElementById('tabGps'),clara=document.getElementById('tabClara');
-    const btnG=document.getElementById('tabBtnGps'),btnC=document.getElementById('tabBtnClara');
+    var gpsEl=document.getElementById('tabGps'),claraEl=document.getElementById('tabClara');
+    var btnG=document.getElementById('tabBtnGps'),btnC=document.getElementById('tabBtnClara');
     if(tab==='gps'){
-        gps.classList.remove('hidden');clara.classList.add('hidden');
+        gpsEl.classList.remove('hidden');claraEl.classList.add('hidden');
         btnG.className='seg-tab active-gps';btnC.className='seg-tab';
-        setTimeout(()=>{if(pMap)pMap.invalidateSize()},50);
-    } else {
-        clara.classList.remove('hidden');gps.classList.add('hidden');
+        setTimeout(function(){if(pMap)pMap.invalidateSize()},100);
+    }else{
+        claraEl.classList.remove('hidden');gpsEl.classList.add('hidden');
         btnC.className='seg-tab active-clara';btnG.className='seg-tab';
     }
 }
 
-// ===== GPS TOGGLE =====
 function toggleGPS(on){
     S.gps.on=on;
     document.getElementById('gpsToggle').classList.toggle('on',on);
-    const pill=document.getElementById('gpsPill');
-    pill.classList.toggle('on',on);
+    document.getElementById('gpsPill').classList.toggle('on',on);
     document.getElementById('gpsPillText').textContent=on?'GPS ON':'GPS Off';
     showToast(on?'Fake GPS diaktifkan':'Fake GPS dinonaktifkan',on?'success':'info');
-    renderPresets();
 }
 
-function setCoords(la,lo,name){
-    S.gps.lat=la;S.gps.lng=lo;
-    document.getElementById('inputLat').value=la.toFixed(6);
-    document.getElementById('inputLng').value=lo.toFixed(6);
-    if(name){S.locName=name}
-    else{let cl=presets[0],md=Infinity;presets.forEach(p=>{const d=Math.hypot(p.la-la,p.lo-lo);if(d<md){md=d;cl=p}});S.locName=md<1?cl.n+', '+cl.c:la.toFixed(4)+', '+lo.toFixed(4)}
+var mapInitPromise=null;
+function getMap(){
+    if(!mapInitPromise){
+        mapInitPromise=new Promise(function(resolve){
+            setTimeout(function(){
+                if(pMap){pMap.invalidateSize();resolve(pMap);return}
+                try{
+                    pMap=L.map('gpsMap',{zoomControl:false}).setView([S.gps.lat,S.gps.lng],12);
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; CartoDB',maxZoom:19}).addTo(pMap);
+                    var ic=L.divIcon({html:'<div style="width:22px;height:22px;background:#00e5a0;border-radius:50%;border:3px solid white;box-shadow:0 2px 10px rgba(0,0,0,.5)"></div>',iconSize:[22,22],iconAnchor:[11,11],className:''});
+                    pMk=L.marker([S.gps.lat,S.gps.lng],{icon:ic,draggable:true}).addTo(pMap);
+                    pMk.on('dragend',function(e){
+                        var p=e.target.getLatLng();
+                        S.gps.lat=p.lat;S.gps.lng=p.lng;
+                        document.getElementById('inputLat').value=p.lat.toFixed(6);
+                        document.getElementById('inputLng').value=p.lng.toFixed(6);
+                        document.getElementById('locCoords').textContent=p.lat.toFixed(4)+', '+p.lng.toFixed(4);
+                        document.getElementById('locName').textContent=p.lat.toFixed(4)+', '+p.lng.toFixed(4);
+                    });
+                    pMap.on('click',function(e){selectLocation(e.latlng.lat,e.latlng.lng,e.latlng.lat.toFixed(4)+', '+e.latlng.lng.toFixed(4))});
+                    setTimeout(function(){pMap.invalidateSize();resolve(pMap)},300);
+                }catch(e){console.error('Map error:',e);resolve(null)}
+            },150);
+        });
+    }
+    return mapInitPromise;
+}
+
+function flyMapTo(lat,lng,zoom){
+    zoom=zoom||14;
+    getMap().then(function(map){
+        if(!map)return;
+        map.invalidateSize();
+        map.setView([lat,lng],zoom,{animate:true,duration:0.8});
+        if(pMk)pMk.setLatLng([lat,lng]);
+        setTimeout(function(){map.invalidateSize()},900);
+    });
+}
+
+function selectLocation(lat,lng,name){
+    S.gps.lat=lat;S.gps.lng=lng;
+    S.locName=name||lat.toFixed(4)+', '+lng.toFixed(4);
+    document.getElementById('inputLat').value=lat.toFixed(6);
+    document.getElementById('inputLng').value=lng.toFixed(6);
     document.getElementById('locName').textContent=S.locName;
-    updatePMap();renderPresets();
+    document.getElementById('locCoords').textContent=lat.toFixed(4)+', '+lng.toFixed(4);
+    flyMapTo(lat,lng,14);
 }
 
-function applyCoords(){
-    const la=parseFloat(document.getElementById('inputLat').value),lo=parseFloat(document.getElementById('inputLng').value);
-    if(isNaN(la)||isNaN(lo)||la<-90||la>90||lo<-180||lo>180){showToast('Koordinat tidak valid','error');return}
-    setCoords(la,lo);updatePMap();if(!S.gps.on)toggleGPS(true);showToast('Koordinat diterapkan','success');
-}
-function randLoc(){setCoords((Math.random()-.5)*160,(Math.random()-.5)*360);updatePMap();if(!S.gps.on)toggleGPS(true);showToast('Lokasi acak diterapkan','success')}
-function realLoc(){
-    showToast('Mendeteksi lokasi asli...','info');
-    OG.getCurrentPosition(p=>{setCoords(p.coords.latitude,p.coords.longitude,'Lokasi Asli (GPS Device)');updatePMap();if(!S.gps.on)toggleGPS(true);else showToast('Lokasi asli digunakan','warning')},
-    e=>showToast('Gagal: '+e.message,'error'),{enableHighAccuracy:false,timeout:10000});
-}
-
-// ===== MAP =====
-function initPMap(){
-    if(pMap)return;
-    pMap=L.map('gpsMap',{zoomControl:false}).setView([S.gps.lat,S.gps.lng],12);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; CartoDB',maxZoom:19}).addTo(pMap);
-    const ic=L.divIcon({html:'<div style="width:22px;height:22px;background:var(--ac);border-radius:50%;border:3px solid white;box-shadow:0 2px 10px rgba(0,0,0,.5)"></div>',iconSize:[22,22],iconAnchor:[11,11],className:''});
-    pMk=L.marker([S.gps.lat,S.gps.lng],{icon:ic,draggable:true}).addTo(pMap);
-    pMk.on('dragend',e=>setCoords(e.target.getLatLng().lat,e.target.getLatLng().lng));
-    pMap.on('click',e=>{pMk.setLatLng(e.latlng);setCoords(e.latlng.lat,e.latlng.lng)});
-}
-function updatePMap(){if(!pMap)return;pMap.setView([S.gps.lat,S.gps.lng],pMap.getZoom());if(pMk)pMk.setLatLng([S.gps.lat,S.gps.lng])}
-
-// ===== PENCARIAN ALAMAT — pakai tombol Cari =====
-let searchController=null;
+var searchController=null;
 function setupSearch(){
-    const inp=document.getElementById('addrInput'),btn=document.getElementById('searchBtn'),sug=document.getElementById('suggestions');
-
-    // Cari hanya saat tombol diklik
-    btn.addEventListener('click',()=>doSearch());
-
-    // Atau saat tekan Enter
-    inp.addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
-
-    // Tutup suggestions saat klik di luar
-    document.addEventListener('click',e=>{if(!document.getElementById('searchWrap').contains(e.target))sug.classList.remove('show')});
+    var inp=document.getElementById('addrInput');
+    var btn=document.getElementById('searchBtn');
+    var sug=document.getElementById('suggestions');
+    btn.addEventListener('click',function(){doSearch()});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doSearch()}});
+    document.addEventListener('click',function(e){if(!document.getElementById('searchWrap').contains(e.target))sug.classList.remove('show')});
 }
 
-async function doSearch(){
-    const inp=document.getElementById('addrInput'),btn=document.getElementById('searchBtn'),sug=document.getElementById('suggestions');
-    const q=inp.value.trim();
+function doSearch(){
+    var inp=document.getElementById('addrInput');
+    var btn=document.getElementById('searchBtn');
+    var sug=document.getElementById('suggestions');
+    var q=inp.value.trim();
     if(!q){showToast('Ketik alamat terlebih dahulu','warning');inp.focus();return}
     if(q.length<3){showToast('Ketik minimal 3 karakter','warning');inp.focus();return}
-
-    // Tampilkan loading
     btn.classList.add('loading');btn.disabled=true;
-    sug.innerHTML='';sug.classList.remove('show');
-
-    // Batalkan request sebelumnya
+    sug.classList.remove('show');sug.innerHTML='';
     if(searchController)searchController.abort();
     searchController=new AbortController();
-
-    try{
-        const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=8&accept-language=id`,{signal:searchController.signal});
-        const d=await r.json();
+    fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(q)+'&limit=8&accept-language=id',{signal:searchController.signal})
+    .then(function(r){return r.json()})
+    .then(function(data){
         btn.classList.remove('loading');btn.disabled=false;
-
-        if(!d.length){sug.innerHTML='<div class="sug-empty"><i class="fa-solid fa-map-location-dot" style="margin-right:6px"></i>Alamat tidak ditemukan</div>';sug.classList.add('show');return}
-
+        if(!data.length){sug.innerHTML='<div class="sug-empty"><i class="fa-solid fa-map-location-dot" style="margin-right:6px"></i>Alamat tidak ditemukan</div>';sug.classList.add('show');return}
         sug.innerHTML='';
-        d.forEach(item=>{
-            const el=document.createElement('div');el.className='sug-item';
-            const parts=item.display_name.split(',');
-            el.innerHTML=`<div class="sug-name">${esc(parts[0].trim())}</div><div class="sug-addr">${esc(parts.slice(1,3).join(',').trim())}</div>`;
-            el.addEventListener('click',()=>{
-                const la=parseFloat(item.lat),lo=parseFloat(item.lon);
-                setCoords(la,lo,parts.slice(0,2).join(', ').trim());
-                updatePMap();if(pMap)pMap.setView([la,lo],14);
+        data.forEach(function(item){
+            var el=document.createElement('div');el.className='sug-item';
+            var parts=item.display_name.split(',');
+            el.innerHTML='<div class="sug-pin"><i class="fa-solid fa-location-dot"></i></div><div class="sug-text"><div class="sug-name">'+esc(parts[0].trim())+'</div><div class="sug-addr">'+esc(parts.slice(1,3).join(',').trim())+'</div></div>';
+            el.addEventListener('click',function(){
+                var lat=parseFloat(item.lat),lng=parseFloat(item.lon);
+                var label=parts[0].trim()+', '+parts[1].trim();
+                sug.classList.remove('show');inp.value='';
+                selectLocation(lat,lng,label);
                 if(!S.gps.on)toggleGPS(true);
-                sug.classList.remove('show');
-                inp.value='';
                 showToast('Lokasi: '+parts[0].trim(),'success');
             });
             sug.appendChild(el);
         });
         sug.classList.add('show');
-    }catch(e){
+    })
+    .catch(function(e){
         btn.classList.remove('loading');btn.disabled=false;
         if(e.name==='AbortError')return;
         sug.innerHTML='<div class="sug-empty"><i class="fa-solid fa-triangle-exclamation" style="margin-right:6px;color:var(--err)"></i>Gagal mencari. Coba lagi.</div>';
         sug.classList.add('show');
-    }
-}
-
-// ===== PRESETS =====
-function renderPresets(){
-    const list=document.getElementById('presetList');list.innerHTML='';
-    presets.forEach(p=>{
-        const active=S.gps.on&&Math.abs(p.la-S.gps.lat)<.01&&Math.abs(p.lo-S.gps.lng)<.01;
-        const el=document.createElement('div');el.className='preset-item'+(active?' active':'');
-        el.innerHTML=`<span class="preset-dot"></span><div class="preset-info"><div class="preset-name">${esc(p.n)}</div><div class="preset-country">${esc(p.c)}</div></div><div class="preset-coord">${p.la.toFixed(1)}, ${p.lo.toFixed(1)}</div>`;
-        el.addEventListener('click',()=>{setCoords(p.la,p.lo,p.n+', '+p.c);updatePMap();if(pMap)pMap.setView([p.la,p.lo],12);if(!S.gps.on)toggleGPS(true);showToast(p.n+', '+p.c,'success')});
-        list.appendChild(el);
     });
 }
 
-// ===== GPS TEST =====
+function applyCoords(){
+    var la=parseFloat(document.getElementById('inputLat').value),lo=parseFloat(document.getElementById('inputLng').value);
+    if(isNaN(la)||isNaN(lo)||la<-90||la>90||lo<-180||lo>180){showToast('Koordinat tidak valid','error');return}
+    selectLocation(la,lo,la.toFixed(4)+', '+lo.toFixed(4));
+    if(!S.gps.on)toggleGPS(true);showToast('Koordinat diterapkan','success');
+}
+function randLoc(){var la=(Math.random()-.5)*160,lo=(Math.random()-.5)*360;selectLocation(la,lo,la.toFixed(4)+', '+lo.toFixed(4));if(!S.gps.on)toggleGPS(true);showToast('Lokasi acak diterapkan','success')}
+function realLoc(){
+    showToast('Mendeteksi lokasi asli...','info');
+    OG.getCurrentPosition(function(p){selectLocation(p.coords.latitude,p.coords.longitude,'Lokasi Asli (GPS)');if(!S.gps.on)toggleGPS(true);else showToast('Lokasi asli digunakan','warning')},function(e){showToast('Gagal: '+e.message,'error')},{enableHighAccuracy:false,timeout:10000});
+}
+
 function runTest(){
-    const btn=document.getElementById('testBtn');
-    btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Mendeteksi...';
-    navigator.geolocation.getCurrentPosition(pos=>{
-        const{latitude:la,longitude:lo,accuracy:ac}=pos.coords;
-        const fake=S.gps.on&&Math.abs(la-S.gps.lat)<.01&&Math.abs(lo-S.gps.lng)<.01;
-        const co=document.getElementById('testCoords');co.textContent=`${la.toFixed(6)}, ${lo.toFixed(6)}`;co.style.color=fake?'var(--ac)':'var(--t1)';
-        document.getElementById('testAcc').textContent=ac?`~${ac.toFixed(0)} m`:'--';document.getElementById('testAcc').style.color=fake?'var(--ac)':'var(--t2)';
+    var btn=document.getElementById('testBtn');btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Mendeteksi...';
+    navigator.geolocation.getCurrentPosition(function(pos){
+        var la=pos.coords.latitude,lo=pos.coords.longitude,ac=pos.coords.accuracy;
+        var fake=S.gps.on&&Math.abs(la-S.gps.lat)<.01&&Math.abs(lo-S.gps.lng)<.01;
+        var co=document.getElementById('testCoords');co.textContent=la.toFixed(6)+', '+lo.toFixed(6);co.style.color=fake?'var(--ac)':'var(--t1)';
+        var accEl=document.getElementById('testAcc');accEl.textContent=ac?'~'+ac.toFixed(0)+' m':'--';accEl.style.color=fake?'var(--ac)':'var(--t2)';
         document.getElementById('testTime').textContent=new Date(pos.timestamp).toLocaleTimeString('id-ID');
-        const st=document.getElementById('testStatus');
+        var st=document.getElementById('testStatus');
         if(fake){st.className='status-tag fake';st.innerHTML='<i class="fa-solid fa-circle" style="font-size:4px"></i> PALSU';document.getElementById('testSrc').textContent='GeoShift Fake GPS';document.getElementById('testSrc').style.color='var(--ac)'}
         else{st.className='status-tag real';st.innerHTML='<i class="fa-solid fa-circle" style="font-size:4px"></i> ASLI';document.getElementById('testSrc').textContent='GPS Perangkat';document.getElementById('testSrc').style.color='var(--t2)'}
         document.getElementById('testResult').classList.add('show');btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-location-crosshairs"></i> Detect Ulang';
-    },e=>{showToast('Error: '+e.message,'error');btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-location-crosshairs"></i> Coba Lagi'},{enableHighAccuracy:false,timeout:10000});
+    },function(e){showToast('Error: '+e.message,'error');btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-location-crosshairs"></i> Coba Lagi'},{enableHighAccuracy:false,timeout:10000});
 }
 
-// ===== CLARA =====
 function setupClara(){
-    const frame=document.getElementById('claraFrame'),loading=document.getElementById('claraLoading');
-    let loaded=false;
-    frame.onload=()=>{loaded=true;loading.classList.add('hidden')};
-    setTimeout(()=>{if(!loaded)loading.classList.add('hidden')},6000);
+    var frame=document.getElementById('claraFrame'),loading=document.getElementById('claraLoading'),loaded=false;
+    frame.onload=function(){loaded=true;loading.classList.add('hidden')};
+    setTimeout(function(){if(!loaded)loading.classList.add('hidden')},6000);
 }
 
-// ===== TOAST =====
-function showToast(msg,type='info'){
-    const c=document.getElementById('toastBox'),t=document.createElement('div');t.className='toast '+type;
-    const ic={success:'fa-check-circle',warning:'fa-exclamation-triangle',error:'fa-times-circle',info:'fa-info-circle'};
-    t.innerHTML=`<i class="fa-solid ${ic[type]||ic.info}"></i><span>${esc(msg)}</span>`;
-    c.appendChild(t);setTimeout(()=>{t.classList.add('toast-out');setTimeout(()=>t.remove(),250)},3000);
+function showToast(msg,type){
+    type=type||'info';var c=document.getElementById('toastBox'),t=document.createElement('div');t.className='toast '+type;
+    var icons={success:'fa-check-circle',warning:'fa-exclamation-triangle',error:'fa-times-circle',info:'fa-info-circle'};
+    t.innerHTML='<i class="fa-solid '+(icons[type]||icons.info)+'"></i><span>'+esc(msg)+'</span>';
+    c.appendChild(t);setTimeout(function(){t.classList.add('toast-out');setTimeout(function(){t.remove()},250)},3000);
 }
-function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 
-// ===== EVENTS =====
-document.getElementById('tabBtnGps').onclick=()=>switchTab('gps');
-document.getElementById('tabBtnClara').onclick=()=>switchTab('clara');
-document.getElementById('gpsPill').onclick=()=>switchTab('gps');
+document.getElementById('tabBtnGps').onclick=function(){switchTab('gps')};
+document.getElementById('tabBtnClara').onclick=function(){switchTab('clara')};
+document.getElementById('gpsPill').onclick=function(){switchTab('gps')};
 document.getElementById('gpsToggle').onclick=function(){toggleGPS(!S.gps.on)};
 document.getElementById('btnApply').onclick=applyCoords;
 document.getElementById('btnRand').onclick=randLoc;
 document.getElementById('btnReal').onclick=realLoc;
-document.getElementById('inputLat').addEventListener('keydown',e=>{if(e.key==='Enter')applyCoords()});
-document.getElementById('inputLng').addEventListener('keydown',e=>{if(e.key==='Enter')applyCoords()});
+document.getElementById('inputLat').addEventListener('keydown',function(e){if(e.key==='Enter')applyCoords()});
+document.getElementById('inputLng').addEventListener('keydown',function(e){if(e.key==='Enter')applyCoords()});
 document.getElementById('testBtn').onclick=runTest;
-document.getElementById('floatOpen').onclick=()=>window.open(CLARA,'_blank');
+document.getElementById('floatOpen').onclick=function(){window.open(CLARA,'_blank')};
 
-// ===== INIT =====
-setupSearch();
-renderPresets();
-setTimeout(initPMap,100);
-setupClara();
+setupSearch();setupClara();getMap();
 </script>
 </body>
 </html>
