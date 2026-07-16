@@ -38,15 +38,14 @@
         .gps-pill.on .gps-dot{background:var(--ac);animation:dp 1.5s infinite}
         @keyframes dp{0%{box-shadow:0 0 0 0 var(--acg)}70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}
 
-        .tab-content{position:absolute;inset:0;transition:opacity .2s,transform .2s}
-        .tab-content.hidden{opacity:0;pointer-events:none;transform:translateX(8px)}
+        .tab-content{position:absolute;inset:0;transition:opacity .25s,transform .25s}
+        .tab-content.hidden{opacity:0;pointer-events:none;transform:translateY(12px)}
 
         .gps-scroll{height:100%;overflow-y:auto;padding:20px 24px 40px}
         .gps-scroll::-webkit-scrollbar{width:5px}
         .gps-scroll::-webkit-scrollbar-track{background:transparent}
         .gps-scroll::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:3px}
 
-        /* Search — z-index tinggi agar di atas peta */
         .search-wrap{position:relative;margin-bottom:16px;z-index:1000}
         .search-row{display:flex;gap:0}
         .search-box{flex:1;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:12px 0 0 12px;background:var(--bg2);border:1.5px solid var(--bdr);border-right:none;transition:all .2s}
@@ -62,8 +61,6 @@
         .search-btn.loading .btn-text{display:none}
         .search-btn.loading .btn-spinner{display:inline}
         @keyframes spin{to{transform:rotate(360deg)}}
-
-        /* Dropdown — z-index lebih tinggi dari search-wrap */
         .suggestions{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--bg4);border:1px solid var(--bdr);border-radius:12px;max-height:260px;overflow-y:auto;z-index:1001;display:none;box-shadow:0 16px 48px rgba(0,0,0,.6)}
         .suggestions.show{display:block}
         .suggestions::-webkit-scrollbar{width:4px}
@@ -79,7 +76,6 @@
         .sug-addr{font-size:11.5px;color:var(--t3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .sug-empty{padding:16px;font-size:12.5px;color:var(--t3);text-align:center}
 
-        /* Peta — z-index rendah agar di bawah dropdown */
         .map-box{margin-bottom:16px;position:relative;z-index:1}
         .map-label{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
         .map-container{height:240px;border-radius:14px;overflow:hidden;border:1px solid var(--bdr)}
@@ -105,15 +101,26 @@
         .btn-secondary:hover{border-color:var(--ac);color:var(--ac);background:var(--acd)}
         .btn-secondary.warn:hover{border-color:var(--warn);color:var(--warn);background:rgba(255,140,66,.08)}
 
-        .clara-iframe{width:100%;height:100%;border:none;background:white}
-        .clara-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);z-index:4;transition:opacity .3s}
-        .clara-loading.hidden{opacity:0;pointer-events:none}
-        .clara-loading-bar{width:200px;height:3px;border-radius:2px;background:var(--bg4);overflow:hidden}
-        .clara-loading-bar-inner{height:100%;width:30%;border-radius:2px;background:linear-gradient(90deg,var(--cl),var(--cl2));animation:ls 1.2s ease-in-out infinite}
-        @keyframes ls{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}
-
-        .float-open{position:absolute;bottom:20px;right:20px;z-index:10;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--bdr);background:rgba(14,16,24,.92);backdrop-filter:blur(12px);color:var(--t2);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(0,0,0,.3)}
-        .float-open:hover{border-color:var(--cl);color:var(--cl2);background:rgba(108,92,231,.12)}
+        /* ===== Clara Launch Screen ===== */
+        .clara-launch{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:40px 24px}
+        .clara-orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none}
+        .clara-logo{width:88px;height:88px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:white;background:linear-gradient(135deg,var(--cl),var(--cl2));margin-bottom:24px;box-shadow:0 12px 48px rgba(108,92,231,.35);z-index:1;position:relative;animation:clara-float 4s ease-in-out infinite}
+        @keyframes clara-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+        .clara-title{font-size:32px;font-weight:700;z-index:1;margin-bottom:4px}
+        .clara-sub{font-size:14px;color:var(--t2);z-index:1;margin-bottom:8px}
+        .clara-url{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t3);background:var(--bg3);padding:6px 14px;border-radius:8px;border:1px solid var(--bdr);z-index:1;margin-bottom:32px}
+        .clara-open-btn{display:flex;align-items:center;gap:12px;padding:16px 40px;border-radius:16px;border:none;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;color:white;background:linear-gradient(135deg,var(--cl),var(--cl2));box-shadow:0 6px 32px rgba(108,92,231,.35);transition:all .25s;z-index:1;position:relative}
+        .clara-open-btn:hover{transform:translateY(-3px);box-shadow:0 12px 44px rgba(108,92,231,.5)}
+        .clara-open-btn:active{transform:scale(.97)}
+        .clara-note{margin-top:20px;font-size:12px;color:var(--t3);z-index:1;text-align:center;max-width:340px;line-height:1.6}
+        .clara-gps-badge{margin-top:16px;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:10px;font-size:12px;font-weight:600;z-index:1}
+        .clara-gps-badge.active{background:var(--acd);color:var(--ac);border:1px solid rgba(0,229,160,.2)}
+        .clara-gps-badge.inactive{background:var(--bg4);color:var(--t3);border:1px solid var(--bdr)}
+        .clara-steps{margin-top:28px;z-index:1;width:100%;max-width:380px}
+        .clara-step{display:flex;align-items:flex-start;gap:12px;padding:10px 0}
+        .clara-step-num{width:24px;height:24px;border-radius:7px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--t2);flex-shrink:0;margin-top:1px}
+        .clara-step-text{font-size:13px;color:var(--t2);line-height:1.5}
+        .clara-step-text strong{color:var(--t1);font-weight:600}
 
         .test-section{margin-top:24px;padding-top:20px;border-top:1px solid var(--bdr)}
         .test-result{background:var(--bg);border-radius:10px;padding:12px 14px;margin-top:12px;display:none}
@@ -156,6 +163,9 @@
             .gps-scroll{padding:16px}
             .map-container{height:200px}
             .search-btn{padding:0 14px;font-size:12px}
+            .clara-title{font-size:26px}
+            .clara-logo{width:72px;height:72px;font-size:28px;border-radius:20px}
+            .clara-open-btn{padding:14px 32px;font-size:15px}
         }
     </style>
 </head>
@@ -179,6 +189,7 @@
         </div>
 
         <div class="flex-1 relative overflow-hidden">
+            <!-- Tab GPS -->
             <div class="tab-content" id="tabGps">
                 <div class="gps-scroll">
                     <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:12px 16px;margin-bottom:16px">
@@ -260,14 +271,40 @@
                 </div>
             </div>
 
+            <!-- Tab Clara — Launch Screen -->
             <div class="tab-content hidden" id="tabClara">
-                <div class="clara-loading" id="claraLoading">
-                    <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--cl),var(--cl2));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:white;box-shadow:0 8px 32px rgba(108,92,231,.3)">C</div>
-                    <div style="font-size:13px;color:var(--t2)">Memuat Clara...</div>
-                    <div class="clara-loading-bar"><div class="clara-loading-bar-inner"></div></div>
+                <div class="clara-launch">
+                    <div class="clara-orb" style="width:320px;height:320px;background:rgba(108,92,231,.08);top:8%;left:12%;animation:orb 22s infinite ease-in-out"></div>
+                    <div class="clara-orb" style="width:260px;height:260px;background:rgba(162,155,254,.05);bottom:12%;right:10%;animation:orb 17s infinite ease-in-out reverse"></div>
+                    <style>@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(35px,-45px) scale(1.12)}66%{transform:translate(-25px,25px) scale(.9)}}</style>
+                    <div class="clara-logo">C</div>
+                    <div class="clara-title">Clara</div>
+                    <div class="clara-sub">revas.co.id</div>
+                    <div class="clara-url"><i class="fa-solid fa-lock" style="color:var(--ac);margin-right:6px;font-size:10px"></i>clara.revas.co.id</div>
+                    <button class="clara-open-btn" id="claraOpenBtn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Buka Clara
+                    </button>
+                    <div id="claraGpsBadge" class="clara-gps-badge inactive">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="claraGpsText">GPS Asli</span>
+                    </div>
+                    <div class="clara-note">Clara tidak bisa ditampilkan di dalam aplikasi karena kebijakan keamanan website. Klik tombol di atas untuk membukanya di tab browser.</div>
+                    <div class="clara-steps">
+                        <div class="clara-step">
+                            <div class="clara-step-num">1</div>
+                            <div class="clara-step-text"><strong>Atur lokasi palsu</strong> di tab GPS</div>
+                        </div>
+                        <div class="clara-step">
+                            <div class="clara-step-num">2</div>
+                            <div class="clara-step-text"><strong>Aktifkan Fake GPS</strong> dengan toggle di atas</div>
+                        </div>
+                        <div class="clara-step">
+                            <div class="clara-step-num">3</div>
+                            <div class="clara-step-text"><strong>Buka Clara</strong> — lokasi palsu akan digunakan</div>
+                        </div>
+                    </div>
                 </div>
-                <iframe class="clara-iframe" id="claraFrame" src="https://clara.revas.co.id" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-downloads"></iframe>
-                <button class="float-open" id="floatOpen"><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px"></i> Buka di Tab Baru</button>
             </div>
         </div>
     </div>
@@ -304,6 +341,19 @@ function switchTab(tab){
     }else{
         claraEl.classList.remove('hidden');gpsEl.classList.add('hidden');
         btnC.className='seg-tab active-clara';btnG.className='seg-tab';
+        updateClaraBadge();
+    }
+}
+
+function updateClaraBadge(){
+    var badge=document.getElementById('claraGpsBadge');
+    var text=document.getElementById('claraGpsText');
+    if(S.gps.on){
+        badge.className='clara-gps-badge active';
+        text.textContent='GPS Aktif: '+S.gps.lat.toFixed(4)+', '+S.gps.lng.toFixed(4);
+    }else{
+        badge.className='clara-gps-badge inactive';
+        text.textContent='GPS Asli (nonaktif)';
     }
 }
 
@@ -312,6 +362,7 @@ function toggleGPS(on){
     document.getElementById('gpsToggle').classList.toggle('on',on);
     document.getElementById('gpsPill').classList.toggle('on',on);
     document.getElementById('gpsPillText').textContent=on?'GPS ON':'GPS Off';
+    updateClaraBadge();
     showToast(on?'Fake GPS diaktifkan':'Fake GPS dinonaktifkan',on?'success':'info');
 }
 
@@ -442,12 +493,6 @@ function runTest(){
     },function(e){showToast('Error: '+e.message,'error');btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-location-crosshairs"></i> Coba Lagi'},{enableHighAccuracy:false,timeout:10000});
 }
 
-function setupClara(){
-    var frame=document.getElementById('claraFrame'),loading=document.getElementById('claraLoading'),loaded=false;
-    frame.onload=function(){loaded=true;loading.classList.add('hidden')};
-    setTimeout(function(){if(!loaded)loading.classList.add('hidden')},6000);
-}
-
 function showToast(msg,type){
     type=type||'info';var c=document.getElementById('toastBox'),t=document.createElement('div');t.className='toast '+type;
     var icons={success:'fa-check-circle',warning:'fa-exclamation-triangle',error:'fa-times-circle',info:'fa-info-circle'};
@@ -466,9 +511,9 @@ document.getElementById('btnReal').onclick=realLoc;
 document.getElementById('inputLat').addEventListener('keydown',function(e){if(e.key==='Enter')applyCoords()});
 document.getElementById('inputLng').addEventListener('keydown',function(e){if(e.key==='Enter')applyCoords()});
 document.getElementById('testBtn').onclick=runTest;
-document.getElementById('floatOpen').onclick=function(){window.open(CLARA,'_blank')};
+document.getElementById('claraOpenBtn').onclick=function(){window.open(CLARA,'_blank')};
 
-setupSearch();setupClara();getMap();
+setupSearch();getMap();
 </script>
 </body>
 </html>
